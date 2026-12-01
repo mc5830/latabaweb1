@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Taba Cueros | Catálogo</title>
+<meta name="description" content="Catálogo de zapatos, botas, sandalias, suecos, carteras y accesorios en cuero.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aboreto&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#251915; --soft-ink:#6a554b; --paper:#fffaf5; --blush:#ead6ca; --sand:#efe3d8;
+    --line:#e8d7cb; --smoke:#f8f5f2; --white:#ffffff;
+    --leather-1:#C79A78; --leather-2:#7A553A; --leather-3:#8C6A4D; --leather-4:#3B2A22;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:Montserrat, Arial, sans-serif;}
+  a{color:inherit; text-decoration:none;}
+  img{display:block; width:100%;}
+  h1,h2,h3,h4,p{margin-top:0;}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important;} }
+
+  /* ---------- anuncio y header ---------- */
+  .announcement{min-height:34px; display:grid; place-items:center; padding:8px 14px; background:var(--blush); color:#514943; text-align:center; font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase;}
+  .header{position:sticky; top:0; z-index:40; background:rgba(255,253,251,.94); border-bottom:1px solid var(--line); backdrop-filter:blur(16px);}
+  .header-main{min-height:88px; width:min(1280px, calc(100% - 56px)); margin:0 auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:24px;}
+  .locale{color:var(--soft-ink); font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;}
+  .logo{text-align:center; font-family:Aboreto, Georgia, serif; font-size:30px; font-weight:400; letter-spacing:.16em; text-indent:.16em; text-transform:uppercase; line-height:1;}
+  .tools{display:flex; justify-content:flex-end; align-items:center; gap:20px;}
+  .icon-link{width:22px; height:22px; display:grid; place-items:center;}
+  button.icon-link{background:none; border:0; padding:0; cursor:pointer; color:inherit; font:inherit;}
+  .icon-link svg{width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.7;}
+  .nav{min-height:46px; display:flex; justify-content:center; align-items:center; gap:8px; padding:0 18px; border-top:1px solid rgba(232,221,212,.72); color:#4e4741; font-size:11px; font-weight:500; letter-spacing:.09em; text-transform:uppercase; position:relative;}
+  .nav-item{position:relative;}
+  .nav-item > a{display:block; padding:14px 14px;}
+  .nav-item:hover > a, .nav-item.open > a{color:var(--leather-2);}
+  .nav-drop{position:absolute; top:100%; left:50%; transform:translateX(-50%); background:var(--white); border:1px solid var(--line); box-shadow:0 18px 40px rgba(37,25,21,.12); padding:10px 4px; min-width:170px; opacity:0; visibility:hidden; transition:opacity .18s ease, visibility .18s ease;}
+  .nav-item:hover .nav-drop, .nav-item.open .nav-drop{opacity:1; visibility:visible;}
+  .nav-drop a{display:block; padding:10px 18px; font-size:11px; letter-spacing:.07em; white-space:nowrap;}
+  .nav-drop a:hover{background:var(--smoke); color:var(--leather-2);}
+
+  /* ---------- banner principal ---------- */
+  .banner{position:relative; min-height:min(460px, calc(80vh - 130px)); overflow:hidden; background:var(--sand);}
+  .banner-image{position:absolute; inset:0; background-image:url("assets/banner-inicio.jpg"); background-size:cover; background-position:center 30%;}
+  .banner-content{position:absolute; inset:0; display:grid; place-items:center; padding:32px; color:var(--white); text-align:center; background:linear-gradient(180deg, rgba(37,25,21,.12), rgba(37,25,21,.5) 78%, rgba(37,25,21,.68));}
+  .kicker{margin:0 0 12px; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;}
+  h1{margin-bottom:20px; font-family:Aboreto, Georgia, serif; font-size:clamp(44px, 7vw, 82px); font-weight:400; line-height:.95; text-shadow:0 10px 34px rgba(0,0,0,.28); text-transform:uppercase;}
+  .banner-content p{max-width:44ch; margin:0 auto 26px; font-size:14px; line-height:1.8; color:var(--sand); opacity:.95;}
+  .button{display:inline-flex; align-items:center; justify-content:center; min-height:42px; border:1px solid var(--white); background:var(--white); color:var(--ink); padding:0 22px; font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; transition:background .18s ease, color .18s ease, border-color .18s ease;}
+  .button:hover{background:var(--ink); border-color:var(--ink); color:var(--white);}
+
+  /* ---------- categorías ---------- */
+  .category-section{width:min(1160px, calc(100% - 64px)); margin:0 auto; padding:68px 0 74px; border-bottom:1px solid var(--line); scroll-margin-top:130px;}
+  .category-section:last-of-type{border-bottom:0;}
+  .category-banner{position:relative; height:min(320px, 42vw); min-height:200px; margin-bottom:40px; overflow:hidden; border-radius:2px; background-color:var(--smoke); background-size:cover; background-position:center;}
+  .category-banner-overlay{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; background:linear-gradient(180deg, rgba(37,25,21,.18), rgba(37,25,21,.5));}
+  .category-banner-title{margin-bottom:10px; font-family:Aboreto, Georgia, serif; font-size:clamp(34px, 5vw, 50px); font-weight:400; line-height:1; color:var(--white); text-shadow:0 8px 26px rgba(0,0,0,.3); text-transform:uppercase;}
+  .category-banner-copy{max-width:46ch; color:var(--sand); font-size:13px; line-height:1.8;}
+  .product-grid{display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:18px;}
+  .empty-category{grid-column:1 / -1; text-align:center; color:var(--soft-ink); font-size:13px; letter-spacing:.08em; text-transform:uppercase; padding:24px 0;}
+  .product-card{position:relative; min-width:0; text-align:center;}
+  .product-media{position:relative; aspect-ratio:3/4.25; overflow:hidden; background:var(--smoke); transition:transform .45s ease;}
+  .product-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;}
+  .product-card:hover .product-media{transform:scale(1.015);}
+  .product-badge{position:absolute; left:13px; top:13px; z-index:2; background:rgba(255,255,255,.85); color:var(--soft-ink); padding:8px 10px; font-size:10px; font-weight:600; letter-spacing:.09em; text-transform:uppercase;}
+  .quick-view{position:absolute; right:10px; bottom:10px; z-index:2; width:31px; height:31px; border-radius:50%; background:rgba(255,255,255,.9); color:var(--ink); display:grid; place-items:center; font-size:18px; line-height:1; transition:background .18s ease, color .18s ease;}
+  .quick-view:hover{background:var(--ink); color:var(--white);}
+  .product-info{padding-top:16px;}
+  .product-info h3{margin-bottom:8px; color:#3f3833; font-size:13px; font-weight:500;}
+  .price{color:#5f5650; font-size:12px; font-weight:500; letter-spacing:.04em;}
+  .swatch-1{background:linear-gradient(150deg, var(--leather-1), var(--leather-2));}
+  .swatch-2{background:linear-gradient(150deg, var(--leather-3), var(--leather-4));}
+  .swatch-3{background:linear-gradient(150deg, #B08968, #4E3826);}
+  .swatch-4{background:linear-gradient(150deg, #A47C58, #5C4130);}
+  .swatch-5{background:linear-gradient(150deg, #9C7550, #43301F);}
+  .swatch-6{background:linear-gradient(150deg, #BE9770, #62442E);}
+
+  /* ---------- contacto y footer ---------- */
+  .contact-section{background:#f4eeee; padding:76px 24px 82px; text-align:center;}
+  .contact-inner{width:min(760px, 100%); margin:0 auto;}
+  .contact-section h2{margin-bottom:14px; font-family:Aboreto, Georgia, serif; font-size:clamp(42px, 6vw, 66px); font-weight:400; line-height:.98;}
+  .contact-section p{max-width:560px; margin:0 auto 26px; color:var(--soft-ink); font-size:14px; line-height:1.85;}
+  .contact-section .kicker{color:var(--soft-ink); margin:0 0 12px;}
+  .contact-section .button{border-color:var(--ink); background:var(--ink); color:var(--white);}
+  .contact-section .button:hover{background:transparent; color:var(--ink);}
+  .footer{padding:32px 0; background:#f4eeee; color:var(--soft-ink); font-size:11px; letter-spacing:.08em; text-align:center; text-transform:uppercase;}
+  .wpp-float{position:fixed; bottom:24px; right:24px; z-index:60; width:56px; height:56px; border-radius:50%; background:var(--ink); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(37,25,21,.35); transition:transform .2s ease;}
+  .wpp-float:hover{transform:scale(1.06);}
+  .wpp-float svg{width:26px; height:26px;}
+
+  /* ---------- galería de fotos ---------- */
+  .gallery-overlay{position:fixed; inset:0; z-index:80; background:rgba(20,14,11,.92); display:none; align-items:center; justify-content:center; padding:24px;}
+  .gallery-overlay.open{display:flex;}
+  .gallery-box{position:relative; width:min(680px, 100%); display:flex; flex-direction:column; align-items:center;}
+  .gallery-image-wrap{width:100%; aspect-ratio:3/4; max-height:70vh; background:#f4eeee; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .gallery-image-wrap img{width:100%; height:100%; object-fit:contain;}
+  .gallery-caption{color:var(--white); text-align:center; margin-top:16px;}
+  .gallery-caption h3{font-family:Aboreto, Georgia, serif; font-weight:400; font-size:20px; margin-bottom:6px;}
+  .gallery-caption .counter{font-size:11px; letter-spacing:.08em; opacity:.7; text-transform:uppercase;}
+  .gallery-close{position:absolute; top:-44px; right:0; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.12); color:var(--white); display:flex; align-items:center; justify-content:center; font-size:20px; line-height:1; cursor:pointer; transition:background .18s ease;}
+  .gallery-close:hover{background:rgba(255,255,255,.24);}
+  .gallery-nav{position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.14); color:var(--white); display:flex; align-items:center; justify-content:center; font-size:20px; cursor:pointer; transition:background .18s ease;}
+  .gallery-nav:hover{background:rgba(255,255,255,.28);}
+  .gallery-prev{left:-6px;} .gallery-next{right:-6px;}
+
+  /* ---------- buscador ---------- */
+  .search-overlay{position:fixed; inset:0; z-index:90; background:rgba(20,14,11,.5); display:none; align-items:flex-start; justify-content:center; padding:80px 24px 24px;}
+  .search-overlay.open{display:flex;}
+  .search-box{width:min(560px, 100%); background:var(--paper); border-radius:2px; box-shadow:0 24px 60px rgba(20,14,11,.35); overflow:hidden; display:flex; flex-direction:column; max-height:76vh;}
+  .search-input-row{display:flex; align-items:center; gap:12px; padding:16px 20px; border-bottom:1px solid var(--line);}
+  .search-input-row svg{width:18px; height:18px; flex-shrink:0; color:var(--soft-ink);}
+  #searchInput{flex:1; border:0; outline:0; background:none; font-family:Montserrat, Arial, sans-serif; font-size:15px; color:var(--ink);}
+  #searchClose{background:none; border:0; cursor:pointer; font-size:20px; color:var(--soft-ink); line-height:1; padding:4px;}
+  .search-results{overflow-y:auto; padding:8px;}
+  .search-hint{padding:24px 20px; text-align:center; color:var(--soft-ink); font-size:13px;}
+  .search-result{display:flex; align-items:center; gap:14px; padding:10px; border-radius:2px; cursor:pointer; transition:background .15s ease;}
+  .search-result:hover{background:var(--smoke);}
+  .search-result-thumb{width:48px; height:48px; flex-shrink:0; border-radius:2px; overflow:hidden; background:var(--smoke);}
+  .search-result-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .search-result-info h4{font-size:13.5px; font-weight:500; color:#3f3833; margin:0 0 2px;}
+  .search-result-info span{font-size:11px; color:var(--soft-ink); text-transform:uppercase; letter-spacing:.06em;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .header-main{width:min(100% - 34px, 1280px);}
+    .nav{justify-content:flex-start; overflow-x:auto; gap:2px;}
+    .nav-drop{position:static; transform:none; opacity:1; visibility:visible; display:none; box-shadow:none; border:0; padding:0 0 6px 10px;}
+    .nav-item.open .nav-drop{display:block;}
+    .product-grid{grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px;}
+  }
+  @media (max-width:640px){
+    .announcement{font-size:9px;}
+    .header-main{min-height:72px; gap:12px;}
+    .locale{font-size:10px;}
+    .logo{font-size:20px; letter-spacing:.12em; text-indent:.12em;}
+    .tools{gap:12px;}
+    .tools .icon-link:nth-child(2){display:none;}
+    .nav{min-height:38px; font-size:10px;}
+    .banner{min-height:380px;}
+    .banner-content{align-items:end; padding:0 20px 66px;}
+    h1{font-size:clamp(44px, 16vw, 66px);}
+    .category-section{width:min(100% - 28px, 1160px); padding:50px 0 56px;}
+    .category-banner{height:220px; margin-bottom:26px;}
+    .contact-section{padding:58px 20px 64px;}
+    .product-grid{grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px 8px;}
+    .product-badge{font-size:8px; padding:5px 6px; left:6px; top:6px;}
+    .quick-view{width:24px; height:24px; font-size:15px; right:6px; bottom:6px;}
+    .product-info{padding-top:8px;}
+    .product-info h3{font-size:11px;}
+    .price{font-size:10px;}
+    .gallery-prev{left:0;} .gallery-next{right:0;} .gallery-close{top:-40px;}
+  }
+</style>
+</head>
+<body>
+  <div class="announcement">La Taba Cueros | Catálogo por pedido</div>
+
+  <header class="header">
+    <div class="header-main">
+      <div class="locale">Uruguay</div>
+      <a class="logo" href="#inicio">La Taba</a>
+      <div class="tools" aria-label="Herramientas">
+        <button class="icon-link" id="searchToggle" type="button" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+        </button>
+        <a class="icon-link" href="#contacto" aria-label="Contacto">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.8-4 4.5-6 8-6s6.2 2 8 6"></path></svg>
+        </a>
+        <a class="icon-link" data-wa-msg="Hola, quiero consultar por La Taba Cueros" href="#" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M17.47 14.38c-.29-.15-1.7-.84-1.97-.93-.26-.1-.46-.15-.65.15-.2.29-.75.93-.92 1.12-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.48.1-.2.05-.37-.02-.51-.08-.15-.65-1.58-.9-2.16-.24-.58-.48-.5-.65-.51h-.56c-.2 0-.51.07-.78.37-.26.29-1.02 1-1.02 2.43s1.05 2.82 1.19 3.01c.15.2 2.06 3.14 4.99 4.4.7.3 1.24.48 1.67.61.7.22 1.34.19 1.84.12.56-.08 1.7-.7 1.94-1.37.24-.68.24-1.26.17-1.37-.07-.12-.26-.2-.55-.34z"/><path d="M12.02 2C6.5 2 2.02 6.48 2.02 12c0 1.87.51 3.62 1.4 5.13L2 22l5.02-1.36A9.95 9.95 0 0 0 12.02 22C17.55 22 22 17.52 22 12S17.55 2 12.02 2zm0 18.13c-1.72 0-3.32-.5-4.67-1.36l-.33-.2-3.02.82.8-2.94-.22-.34a8.1 8.1 0 0 1-1.28-4.4c0-4.5 3.67-8.16 8.19-8.16 4.51 0 8.18 3.66 8.18 8.16 0 4.51-3.67 8.42-8.65 8.42z"/></svg>
+        </a>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Principal">
+      <div class="nav-item"><a href="#inicio">Inicio</a></div>
+      <div class="nav-item">
+        <a href="#botas">Zapatos</a>
+        <div class="nav-drop">
+          <a href="#botas">Botas</a><a href="#zapatillas">Zapatillas</a><a href="#sandalias">Sandalias</a><a href="#suecos">Suecos</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#mochilas">Carteras</a>
+        <div class="nav-drop">
+          <a href="#mochilas">Mochilas</a><a href="#carteras">Carteras</a><a href="#billeteras">Billeteras</a><a href="#rinoneras">Riñoneras</a><a href="#materas">Materas</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#cintos">Accesorios</a>
+        <div class="nav-drop"><a href="#cintos">Cintos</a><a href="#fajas">Fajas</a></div>
+      </div>
+      <div class="nav-item"><a href="#contacto">Contacto</a></div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="banner" id="inicio" aria-label="Banner de inicio">
+      <div class="banner-image" aria-hidden="true"></div>
+      <div class="banner-content">
+        <div>
+          <p class="kicker">La Taba Cueros</p>
+          <h1>Nueva temporada</h1>
+          <p>Botas, carteras y accesorios de cuero genuino, curtidos y cosidos a mano.</p>
+          <a class="button" href="#botas">Ver catálogo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="category-section" id="botas" aria-labelledby="botas-title">
+      <div class="category-banner" id="banner-botas">
+        <div class="category-banner-overlay">
+          <h2 class="category-banner-title" id="botas-title">Botas</h2>
+          <p class="category-banner-copy">Cuero grueso y suela firme, para durar temporadas.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="grid-botas"></div>
+    </section>
+
+    <section class="category-section" id="zapatillas" aria-labelledby="zapatillas-title">
+      <div class="category-banner" id="banner-zapatillas">
+        <div class="category-banner-overlay">
+          <h2 class="category-banner-title" id="zapatillas-title">Zapatillas</h2>
+          <p class="category-banner-copy">Para el uso diario: cuero flexible y horma cómoda.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="grid-zapatillas"></div>
+    </section>
+
+    <section class="category-section" id="sandalias" aria-labelledby="sandalias-title">
+      <div class="category-banner" id="banner-sandalias">
+        <div class="category-banner-overlay">
+          <h2 class="category-banner-title" id="sandalias-title">Sandalias</h2>
+          <p class="category-banner-copy">Diseños livianos en cuero para temporada cálida.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="grid-sandalias"></div>
+    </section>
+
+    <section class="category-section" id="suecos" aria-labelledby="suecos-title">
+      <div class="category-banner" id="banner-suecos">
+        <div class="category-banner-overlay">
+          <h2 class="category-banner-title" id="suecos-title">Suecos</h2>
+          <p class="category-banner-copy">Base de madera, taco corrido y un toque artesanal.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="grid-suecos"></div>
+    </section>
+
+    <section class="category-section" id="mochilas" aria-labelledby="mochilas-title">
+      <div class="category-banner" id="banner-mochilas">
+        <div class="category-banner-overlay">
+          <h2 class="category-banner-title" id="mochilas-title">Mochilas</h2>
+          <p class="category-banner-copy">Espalda reforzada y cuero que se afirma con el uso.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="grid-mochilas"></div>
+    </section>
+
+    <section class="category-section" id="carteras" aria-labelledby="carteras-title">
+      <div class="category-banner" id="banner-carteras">
+        <div class="category-banner-overlay">
+          <h2 class="category-banner-title" id="carteras-title">Carteras</h2>
+          <p class="category-banner-copy">Carteras amplias, de noche y de uso diario en tonos nobles.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="grid-carteras"></div>
+    </section>
+
+    <section class="category-section" id="billeteras" aria-labelledby="billeteras-title">
+      <div class="category-banner" id="banner-billeteras">
+        <div class="category-banner-overlay">
+          <h2 class="category-banner-title" id="billeteras-title">Billeteras</h2>
+          <p class="category-banner-copy">Corte fino y bolsillos ágiles para lo esencial.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="grid-billeteras"></div>
+    </section>
+
+    <section class="category-section" id="rinoneras" aria-labelledby="rinoneras-title">
+      <div class="category-banner" id="banner-rinoneras">
+        <div class="category-banner-overlay">
+          <h2 class="category-banner-title" id="rinoneras-title">Riñoneras</h2>
+          <p class="category-banner-copy">Correa ajustable, para llevar cerca lo importante.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="grid-rinoneras"></div>
+    </section>
+
+    <section class="category-section" id="materas" aria-labelledby="materas-title">
+      <div class="category-banner" id="banner-materas">
+        <div class="category-banner-overlay">
+          <h2 class="category-banner-title" id="materas-title">Materas</h2>
+          <p class="category-banner-copy">Materas en cuero, para llevar el mate a todos lados.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="grid-materas"></div>
+    </section>
+
+    <section class="category-section" id="cintos" aria-labelledby="cintos-title">
+      <div class="category-banner" id="banner-cintos">
+        <div class="category-banner-overlay">
+          <h2 class="category-banner-title" id="cintos-title">Cintos</h2>
+          <p class="category-banner-copy">Hebilla metálica y largos a medida.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="grid-cintos"></div>
+    </section>
+
+    <section class="category-section" id="fajas" aria-labelledby="fajas-title">
+      <div class="category-banner" id="banner-fajas">
+        <div class="category-banner-overlay">
+          <h2 class="category-banner-title" id="fajas-title">Fajas</h2>
+          <p class="category-banner-copy">Ancho reforzado, terminación en cuero curtido.</p>
+        </div>
+      </div>
+      <div class="product-grid" id="grid-fajas"></div>
+    </section>
+
+
+    <section class="contact-section" id="contacto" aria-labelledby="contacto-title">
+      <div class="contact-inner">
+        <p class="kicker">Contacto</p>
+        <h2 id="contacto-title">Encargá tu favorito</h2>
+        <p>Escribinos por WhatsApp para consultar talles, colores disponibles, precios y pedidos especiales. Te asesoramos para elegir la pieza ideal.</p>
+        <a class="button" data-wa-msg="Hola, quiero encargar mi favorito de La Taba Cueros" href="#" target="_blank" rel="noreferrer">Escribir por WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">La Taba Cueros | Zapatos | Botas | Sandalias | Suecos | Carteras | Accesorios</footer>
+
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <div class="search-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+        <input type="text" id="searchInput" placeholder="Buscar un modelo (ej: Oasis, Tracker, bandolera...)" autocomplete="off">
+        <button id="searchClose" type="button" aria-label="Cerrar búsqueda">&times;</button>
+      </div>
+      <div class="search-results" id="searchResults"><div class="search-hint">Escribí el nombre de un modelo o categoría</div></div>
+    </div>
+  </div>
+
+  <div class="gallery-overlay" id="galleryOverlay">
+    <div class="gallery-box">
+      <div class="gallery-close" id="galleryClose" aria-label="Cerrar">&times;</div>
+      <div class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Foto anterior">&#8249;</div>
+      <div class="gallery-image-wrap"><img id="galleryImage" src="" alt=""></div>
+      <div class="gallery-nav gallery-next" id="galleryNext" aria-label="Foto siguiente">&#8250;</div>
+      <div class="gallery-caption"><h3 id="galleryName"></h3><div class="counter" id="galleryCounter"></div></div>
+    </div>
+  </div>
+
+  <a class="wpp-float" data-wa-msg="Hola, quiero consultar por La Taba Cueros" href="#" target="_blank" rel="noreferrer" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="#fffaf5"><path d="M17.47 14.38c-.29-.15-1.7-.84-1.97-.93-.26-.1-.46-.15-.65.15-.2.29-.75.93-.92 1.12-.17.2-.34.22-.63.08-.29-.15-1.22-.45-2.33-1.44-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.48.1-.2.05-.37-.02-.51-.08-.15-.65-1.58-.9-2.16-.24-.58-.48-.5-.65-.51h-.56c-.2 0-.51.07-.78.37-.26.29-1.02 1-1.02 2.43s1.05 2.82 1.19 3.01c.15.2 2.06 3.14 4.99 4.4.7.3 1.24.48 1.67.61.7.22 1.34.19 1.84.12.56-.08 1.7-.7 1.94-1.37.24-.68.24-1.26.17-1.37-.07-.12-.26-.2-.55-.34z"/><path d="M12.02 2C6.5 2 2.02 6.48 2.02 12c0 1.87.51 3.62 1.4 5.13L2 22l5.02-1.36A9.95 9.95 0 0 0 12.02 22C17.55 22 22 17.52 22 12S17.55 2 12.02 2zm0 18.13c-1.72 0-3.32-.5-4.67-1.36l-.33-.2-3.02.82.8-2.94-.22-.34a8.1 8.1 0 0 1-1.28-4.4c0-4.5 3.67-8.16 8.19-8.16 4.51 0 8.18 3.66 8.18 8.16 0 4.51-3.67 8.42-8.65 8.42z"/></svg>
+  </a>
+
+  <script>
+    // ======================================================================
+    // EDITÁ SOLO ACÁ ABAJO: número de WhatsApp y productos.
+    // ======================================================================
+    const WHATSAPP_NUMBER = "59898762370";
+
+    // "images": lista de fotos del modelo (la primera es la de la tarjeta).
+    // Si no hay fotos todavía, queda un color de cuero de relleno.
+    // "price": vacío ("") muestra "$ a definir".  "badge": etiqueta opcional.
+    const PRODUCTS = {
+      botas: [
+        {"name": "Oasis - Chocolate Suela Marrón", "price": "", "images": ["assets/botas/oasis-chocolate-suela-marron-1.jpg", "assets/botas/oasis-chocolate-suela-marron-2.jpg", "assets/botas/oasis-chocolate-suela-marron-3.jpg", "assets/botas/oasis-chocolate-suela-marron-4.jpg"]},
+        {"name": "Oasis - Chocolate", "price": "", "images": ["assets/botas/oasis-chocolate-1.jpg", "assets/botas/oasis-chocolate-2.jpg", "assets/botas/oasis-chocolate-3.jpg", "assets/botas/oasis-chocolate-4.jpg"]},
+        {"name": "Oasis - Taupé", "price": "", "images": ["assets/botas/oasis-taupe-1.jpg", "assets/botas/oasis-taupe-2.jpg", "assets/botas/oasis-taupe-3.jpg", "assets/botas/oasis-taupe-4.jpg"]},
+        {"name": "Oasis - Negro", "price": "", "images": ["assets/botas/oasis-negro-1.jpg", "assets/botas/oasis-negro-2.jpg", "assets/botas/oasis-negro-3.jpg", "assets/botas/oasis-negro-4.jpg"]},
+        {"name": "Luli - Whisky", "price": "", "images": ["assets/botas/luli-whisky-1.jpg", "assets/botas/luli-whisky-2.jpg", "assets/botas/luli-whisky-3.jpg", "assets/botas/luli-whisky-4.jpg"]},
+        {"name": "Luli - Terracota", "price": "", "images": ["assets/botas/luli-terracota-1.jpg", "assets/botas/luli-terracota-2.jpg", "assets/botas/luli-terracota-3.jpg", "assets/botas/luli-terracota-4.jpg"]},
+        {"name": "Baker - Natural", "price": "", "images": ["assets/botas/baker-natural-1.jpg", "assets/botas/baker-natural-2.jpg", "assets/botas/baker-natural-3.jpg", "assets/botas/baker-natural-4.jpg"]},
+        {"name": "Baker - Negro", "price": "", "images": ["assets/botas/baker-negro-1.jpg", "assets/botas/baker-negro-2.jpg", "assets/botas/baker-negro-3.jpg", "assets/botas/baker-negro-4.jpg"]},
+        {"name": "Baker - Terracota", "price": "", "images": ["assets/botas/baker-terracota-1.jpg", "assets/botas/baker-terracota-2.jpg", "assets/botas/baker-terracota-3.jpg", "assets/botas/baker-terracota-4.jpg"]},
+        {"name": "Berna - Arena", "price": "", "images": ["assets/botas/berna-arena-1.jpg", "assets/botas/berna-arena-2.jpg", "assets/botas/berna-arena-3.jpg", "assets/botas/berna-arena-4.jpg"]},
+        {"name": "Berna - Chocolate", "price": "", "images": ["assets/botas/berna-chocolate-1.jpg", "assets/botas/berna-chocolate-2.jpg", "assets/botas/berna-chocolate-3.jpg", "assets/botas/berna-chocolate-4.jpg"]},
+        {"name": "Berna - Negro", "price": "", "images": ["assets/botas/berna-negro-1.jpg", "assets/botas/berna-negro-2.jpg", "assets/botas/berna-negro-3.jpg", "assets/botas/berna-negro-4.jpg"]},
+        {"name": "Berna - Oxido", "price": "", "images": ["assets/botas/berna-oxido-1.jpg", "assets/botas/berna-oxido-2.jpg", "assets/botas/berna-oxido-3.jpg", "assets/botas/berna-oxido-4.jpg"]},
+        {"name": "Berna - Verde", "price": "", "images": ["assets/botas/berna-verde-1.jpg", "assets/botas/berna-verde-2.jpg", "assets/botas/berna-verde-3.jpg", "assets/botas/berna-verde-4.jpg"]},
+        {"name": "Cata - Chocolate", "price": "", "images": ["assets/botas/cata-chocolate-1.jpg", "assets/botas/cata-chocolate-2.jpg", "assets/botas/cata-chocolate-3.jpg", "assets/botas/cata-chocolate-4.jpg"]},
+        {"name": "Luisa - Terracota y Arena", "price": "", "images": ["assets/botas/luisa-terracota-y-arena-1.jpg", "assets/botas/luisa-terracota-y-arena-2.jpg", "assets/botas/luisa-terracota-y-arena-3.jpg", "assets/botas/luisa-terracota-y-arena-4.jpg"]},
+        {"name": "Luli - Chocolate", "price": "", "images": ["assets/botas/luli-chocolate-1.jpg", "assets/botas/luli-chocolate-2.jpg", "assets/botas/luli-chocolate-3.jpg", "assets/botas/luli-chocolate-4.jpg"]},
+        {"name": "Luli - Negro", "price": "", "images": ["assets/botas/luli-negro-1.jpg", "assets/botas/luli-negro-2.jpg", "assets/botas/luli-negro-3.jpg", "assets/botas/luli-negro-4.jpg"]},
+        {"name": "Luli - Oxido", "price": "", "images": ["assets/botas/luli-oxido-1.jpg", "assets/botas/luli-oxido-2.jpg", "assets/botas/luli-oxido-3.jpg", "assets/botas/luli-oxido-4.jpg"]},
+        {"name": "Rebel - Chocolate", "price": "", "images": ["assets/botas/rebel-chocolate-1.jpg", "assets/botas/rebel-chocolate-2.jpg", "assets/botas/rebel-chocolate-3.jpg", "assets/botas/rebel-chocolate-4.jpg"]},
+        {"name": "Rebel - Negro", "price": "", "images": ["assets/botas/rebel-negro-1.jpg", "assets/botas/rebel-negro-2.jpg", "assets/botas/rebel-negro-3.jpg", "assets/botas/rebel-negro-4.jpg"]},
+        {"name": "Tracker - Bitono", "price": "", "images": ["assets/botas/tracker-bitono-1.jpg", "assets/botas/tracker-bitono-2.jpg", "assets/botas/tracker-bitono-3.jpg", "assets/botas/tracker-bitono-4.jpg"]},
+        {"name": "Tracker - Chocolate", "price": "", "images": ["assets/botas/tracker-chocolate-1.jpg", "assets/botas/tracker-chocolate-2.jpg", "assets/botas/tracker-chocolate-3.jpg", "assets/botas/tracker-chocolate-4.jpg"]},
+        {"name": "Tracker - Negro", "price": "", "images": ["assets/botas/tracker-negro-1.jpg", "assets/botas/tracker-negro-2.jpg", "assets/botas/tracker-negro-3.jpg", "assets/botas/tracker-negro-4.jpg"]},
+        {"name": "Tracker - Oxido", "price": "", "images": ["assets/botas/tracker-oxido-1.jpg", "assets/botas/tracker-oxido-2.jpg", "assets/botas/tracker-oxido-3.jpg", "assets/botas/tracker-oxido-4.jpg"]},
+        {"name": "Tracker - Taupé", "price": "", "images": ["assets/botas/tracker-taupe-1.jpg", "assets/botas/tracker-taupe-2.jpg", "assets/botas/tracker-taupe-3.jpg", "assets/botas/tracker-taupe-4.jpg"]},
+        {"name": "Spirit - Chocolate", "price": "", "images": ["assets/botas/spirit-chocolate-1.jpg", "assets/botas/spirit-chocolate-2.jpg", "assets/botas/spirit-chocolate-3.jpg", "assets/botas/spirit-chocolate-4.jpg"]},
+        {"name": "Spirit - Negro", "price": "", "images": ["assets/botas/spirit-negro-1.jpg", "assets/botas/spirit-negro-2.jpg", "assets/botas/spirit-negro-3.jpg", "assets/botas/spirit-negro-4.jpg"]},
+        {"name": "Spirit - Teracota", "price": "", "images": ["assets/botas/spirit-teracota-1.jpg", "assets/botas/spirit-teracota-2.jpg", "assets/botas/spirit-teracota-3.jpg", "assets/botas/spirit-teracota-4.jpg"]}
+      ],
+      zapatillas: [
+        {"name": "Viena - Bordo", "price": "", "images": ["assets/zapatillas/viena-bordo-1.jpg", "assets/zapatillas/viena-bordo-2.jpg", "assets/zapatillas/viena-bordo-3.jpg"]},
+        {"name": "Viena - Chocolate", "price": "", "images": ["assets/zapatillas/viena-chocolate-1.jpg", "assets/zapatillas/viena-chocolate-2.jpg", "assets/zapatillas/viena-chocolate-3.jpg", "assets/zapatillas/viena-chocolate-4.jpg"]},
+        {"name": "Viena - Negro", "price": "", "images": ["assets/zapatillas/viena-negro-1.jpg", "assets/zapatillas/viena-negro-2.jpg", "assets/zapatillas/viena-negro-3.jpg", "assets/zapatillas/viena-negro-4.jpg"]},
+        {"name": "Viena - Negro Gamuza", "price": "", "images": ["assets/zapatillas/viena-negro-gamuza-1.jpg", "assets/zapatillas/viena-negro-gamuza-2.jpg", "assets/zapatillas/viena-negro-gamuza-3.jpg", "assets/zapatillas/viena-negro-gamuza-4.jpg"]},
+        {"name": "Viena - Oro", "price": "", "images": ["assets/zapatillas/viena-oro-1.jpg", "assets/zapatillas/viena-oro-2.jpg", "assets/zapatillas/viena-oro-3.jpg", "assets/zapatillas/viena-oro-4.jpg"]},
+        {"name": "Viena - Pelo", "price": "", "images": ["assets/zapatillas/viena-pelo-1.jpg", "assets/zapatillas/viena-pelo-2.jpg", "assets/zapatillas/viena-pelo-3.jpg", "assets/zapatillas/viena-pelo-4.jpg"]},
+        {"name": "Viena - Pelo Print", "price": "", "images": ["assets/zapatillas/viena-pelo-print-1.jpg", "assets/zapatillas/viena-pelo-print-2.jpg", "assets/zapatillas/viena-pelo-print-3.jpg", "assets/zapatillas/viena-pelo-print-4.jpg"]},
+        {"name": "Viena - Pelo Vaca", "price": "", "images": ["assets/zapatillas/viena-pelo-vaca-1.jpg", "assets/zapatillas/viena-pelo-vaca-2.jpg", "assets/zapatillas/viena-pelo-vaca-3.jpg", "assets/zapatillas/viena-pelo-vaca-4.jpg"]},
+        {"name": "Viena - Pelo Vaca Marrón", "price": "", "images": ["assets/zapatillas/viena-pelo-vaca-marron-1.jpg", "assets/zapatillas/viena-pelo-vaca-marron-2.jpg", "assets/zapatillas/viena-pelo-vaca-marron-3.jpg", "assets/zapatillas/viena-pelo-vaca-marron-4.jpg"]},
+        {"name": "Viena - Plata", "price": "", "images": ["assets/zapatillas/viena-plata-1.jpg", "assets/zapatillas/viena-plata-2.jpg", "assets/zapatillas/viena-plata-3.jpg", "assets/zapatillas/viena-plata-4.jpg"]},
+        {"name": "Viena - Print y Negro", "price": "", "images": ["assets/zapatillas/viena-print-y-negro-1.jpg", "assets/zapatillas/viena-print-y-negro-2.jpg", "assets/zapatillas/viena-print-y-negro-3.jpg", "assets/zapatillas/viena-print-y-negro-4.jpg"]},
+        {"name": "Viena - Taupe y Terracota", "price": "", "images": ["assets/zapatillas/viena-taupe-y-terracota-1.jpg", "assets/zapatillas/viena-taupe-y-terracota-2.jpg", "assets/zapatillas/viena-taupe-y-terracota-3.jpg", "assets/zapatillas/viena-taupe-y-terracota-4.jpg"]},
+        {"name": "Viena - Taupé con verde", "price": "", "images": ["assets/zapatillas/viena-taupe-con-verde-1.jpg", "assets/zapatillas/viena-taupe-con-verde-2.jpg", "assets/zapatillas/viena-taupe-con-verde-3.jpg", "assets/zapatillas/viena-taupe-con-verde-4.jpg"]}
+      ],
+      sandalias: [
+        {"name": "Clover - 1 Hebilla Cherry", "price": "", "images": ["assets/sandalias/clover-1-hebilla-cherry-1.jpg", "assets/sandalias/clover-1-hebilla-cherry-2.jpg", "assets/sandalias/clover-1-hebilla-cherry-3.jpg", "assets/sandalias/clover-1-hebilla-cherry-4.jpg"]},
+        {"name": "Clover - 1 Hebilla Chocolate", "price": "", "images": ["assets/sandalias/clover-1-hebilla-chocolate-1.jpg", "assets/sandalias/clover-1-hebilla-chocolate-2.jpg", "assets/sandalias/clover-1-hebilla-chocolate-3.jpg", "assets/sandalias/clover-1-hebilla-chocolate-4.jpg"]},
+        {"name": "Clover - 1 Hebilla Crazy Horse", "price": "", "images": ["assets/sandalias/clover-1-hebilla-crazy-horse-1.jpg", "assets/sandalias/clover-1-hebilla-crazy-horse-2.jpg", "assets/sandalias/clover-1-hebilla-crazy-horse-3.jpg", "assets/sandalias/clover-1-hebilla-crazy-horse-4.jpg"]},
+        {"name": "Clover - 1 Hebilla Croco Oro", "price": "", "images": ["assets/sandalias/clover-1-hebilla-croco-oro-1.jpg", "assets/sandalias/clover-1-hebilla-croco-oro-2.jpg", "assets/sandalias/clover-1-hebilla-croco-oro-3.jpg", "assets/sandalias/clover-1-hebilla-croco-oro-4.jpg"]},
+        {"name": "Clover - 1 Hebilla Leopardo", "price": "", "images": ["assets/sandalias/clover-1-hebilla-leopardo-1.jpg", "assets/sandalias/clover-1-hebilla-leopardo-2.jpg", "assets/sandalias/clover-1-hebilla-leopardo-3.jpg", "assets/sandalias/clover-1-hebilla-leopardo-4.jpg"]},
+        {"name": "Clover - 1 Hebilla Negro", "price": "", "images": ["assets/sandalias/clover-1-hebilla-negro-1.jpg", "assets/sandalias/clover-1-hebilla-negro-2.jpg", "assets/sandalias/clover-1-hebilla-negro-3.jpg", "assets/sandalias/clover-1-hebilla-negro-4.jpg"]},
+        {"name": "Clover - 1 Hebilla Rosa", "price": "", "images": ["assets/sandalias/clover-1-hebilla-rosa-1.jpg", "assets/sandalias/clover-1-hebilla-rosa-2.jpg", "assets/sandalias/clover-1-hebilla-rosa-3.jpg", "assets/sandalias/clover-1-hebilla-rosa-4.jpg"]},
+        {"name": "Clover - 1 Hebilla Terracota", "price": "", "images": ["assets/sandalias/clover-1-hebilla-terracota-1.jpg", "assets/sandalias/clover-1-hebilla-terracota-2.jpg", "assets/sandalias/clover-1-hebilla-terracota-3.jpg", "assets/sandalias/clover-1-hebilla-terracota-4.jpg"]},
+        {"name": "Clover - 1 Hebilla Vaca", "price": "", "images": ["assets/sandalias/clover-1-hebilla-vaca-1.jpg", "assets/sandalias/clover-1-hebilla-vaca-2.jpg", "assets/sandalias/clover-1-hebilla-vaca-3.jpg", "assets/sandalias/clover-1-hebilla-vaca-4.jpg"]},
+        {"name": "Clover - 1 Hebilla Víbora", "price": "", "images": ["assets/sandalias/clover-1-hebilla-vibora-1.jpg", "assets/sandalias/clover-1-hebilla-vibora-2.jpg", "assets/sandalias/clover-1-hebilla-vibora-3.jpg"]},
+        {"name": "Clover - 2 Hebillas Vaca", "price": "", "images": ["assets/sandalias/clover-2-hebillas-vaca-1.jpg", "assets/sandalias/clover-2-hebillas-vaca-2.jpg", "assets/sandalias/clover-2-hebillas-vaca-3.jpg", "assets/sandalias/clover-2-hebillas-vaca-4.jpg"]},
+        {"name": "Clover - 2 Hebillas Chocolate", "price": "", "images": ["assets/sandalias/clover-2-hebillas-chocolate-1.jpg", "assets/sandalias/clover-2-hebillas-chocolate-2.jpg", "assets/sandalias/clover-2-hebillas-chocolate-3.jpg", "assets/sandalias/clover-2-hebillas-chocolate-4.jpg"]},
+        {"name": "Clover - 2 Hebillas Crazy Horse", "price": "", "images": ["assets/sandalias/clover-2-hebillas-crazy-horse-1.jpg", "assets/sandalias/clover-2-hebillas-crazy-horse-2.jpg", "assets/sandalias/clover-2-hebillas-crazy-horse-3.jpg", "assets/sandalias/clover-2-hebillas-crazy-horse-4.jpg"]},
+        {"name": "Clover - 2 Hebillas Croco Negro", "price": "", "images": ["assets/sandalias/clover-2-hebillas-croco-negro-1.jpg", "assets/sandalias/clover-2-hebillas-croco-negro-2.jpg", "assets/sandalias/clover-2-hebillas-croco-negro-3.jpg", "assets/sandalias/clover-2-hebillas-croco-negro-4.jpg"]},
+        {"name": "Clover - 2 Hebillas Croco Oro", "price": "", "images": ["assets/sandalias/clover-2-hebillas-croco-oro-1.jpg", "assets/sandalias/clover-2-hebillas-croco-oro-2.jpg", "assets/sandalias/clover-2-hebillas-croco-oro-3.jpg", "assets/sandalias/clover-2-hebillas-croco-oro-4.jpg"]},
+        {"name": "Clover - 2 Hebillas Croco Oro Terracota", "price": "", "images": ["assets/sandalias/clover-2-hebillas-croco-oro-terracota-1.jpg", "assets/sandalias/clover-2-hebillas-croco-oro-terracota-2.jpg", "assets/sandalias/clover-2-hebillas-croco-oro-terracota-3.jpg", "assets/sandalias/clover-2-hebillas-croco-oro-terracota-4.jpg"]},
+        {"name": "Clover - 2 Hebillas Leopardo", "price": "", "images": ["assets/sandalias/clover-2-hebillas-leopardo-1.jpg", "assets/sandalias/clover-2-hebillas-leopardo-2.jpg", "assets/sandalias/clover-2-hebillas-leopardo-3.jpg", "assets/sandalias/clover-2-hebillas-leopardo-4.jpg"]},
+        {"name": "Clover - 2 Hebillas Negro", "price": "", "images": ["assets/sandalias/clover-2-hebillas-negro-1.jpg", "assets/sandalias/clover-2-hebillas-negro-2.jpg", "assets/sandalias/clover-2-hebillas-negro-3.jpg", "assets/sandalias/clover-2-hebillas-negro-4.jpg"]},
+        {"name": "Clover - 2 Hebillas Víbora", "price": "", "images": ["assets/sandalias/clover-2-hebillas-vibora-1.jpg", "assets/sandalias/clover-2-hebillas-vibora-2.jpg", "assets/sandalias/clover-2-hebillas-vibora-3.jpg", "assets/sandalias/clover-2-hebillas-vibora-4.jpg"]},
+        {"name": "Dianna - Chocolate", "price": "", "images": ["assets/sandalias/dianna-chocolate-1.jpg", "assets/sandalias/dianna-chocolate-2.jpg", "assets/sandalias/dianna-chocolate-3.jpg", "assets/sandalias/dianna-chocolate-4.jpg"]},
+        {"name": "Dianna - Negro", "price": "", "images": ["assets/sandalias/dianna-negro-1.jpg", "assets/sandalias/dianna-negro-2.jpg", "assets/sandalias/dianna-negro-3.jpg", "assets/sandalias/dianna-negro-4.jpg"]},
+        {"name": "Dianna - Taupe", "price": "", "images": ["assets/sandalias/dianna-taupe-1.jpg", "assets/sandalias/dianna-taupe-2.jpg", "assets/sandalias/dianna-taupe-3.jpg", "assets/sandalias/dianna-taupe-4.jpg"]},
+        {"name": "Dianna - Terracota", "price": "", "images": ["assets/sandalias/dianna-terracota-1.jpg", "assets/sandalias/dianna-terracota-2.jpg", "assets/sandalias/dianna-terracota-3.jpg", "assets/sandalias/dianna-terracota-4.jpg"]},
+        {"name": "Lara - Chocolate", "price": "", "images": ["assets/sandalias/lara-chocolate-1.jpg", "assets/sandalias/lara-chocolate-2.jpg", "assets/sandalias/lara-chocolate-3.jpg", "assets/sandalias/lara-chocolate-4.jpg"]},
+        {"name": "Lara - Negro", "price": "", "images": ["assets/sandalias/lara-negro-1.jpg", "assets/sandalias/lara-negro-2.jpg", "assets/sandalias/lara-negro-3.jpg", "assets/sandalias/lara-negro-4.jpg"]},
+        {"name": "Lara - Verde", "price": "", "images": ["assets/sandalias/lara-verde-1.jpg", "assets/sandalias/lara-verde-2.jpg", "assets/sandalias/lara-verde-3.jpg", "assets/sandalias/lara-verde-4.jpg"]}
+      ],
+      suecos: [
+        {"name": "Aspen - Arena", "price": "", "images": ["assets/suecos/aspen-arena-1.jpg", "assets/suecos/aspen-arena-2.jpg", "assets/suecos/aspen-arena-3.jpg"]},
+        {"name": "Aspen - Chocolate", "price": "", "images": ["assets/suecos/aspen-chocolate-1.jpg", "assets/suecos/aspen-chocolate-2.jpg", "assets/suecos/aspen-chocolate-3.jpg"]},
+        {"name": "Aspen - Taupé", "price": "", "images": ["assets/suecos/aspen-taupe-1.jpg", "assets/suecos/aspen-taupe-2.jpg", "assets/suecos/aspen-taupe-3.jpg", "assets/suecos/aspen-taupe-4.jpg"]},
+        {"name": "Austin - Animal Print", "price": "", "images": ["assets/suecos/austin-animal-print-1.jpg", "assets/suecos/austin-animal-print-2.jpg", "assets/suecos/austin-animal-print-3.jpg", "assets/suecos/austin-animal-print-4.jpg"]},
+        {"name": "Austin - Pelo Vaca", "price": "", "images": ["assets/suecos/austin-pelo-vaca-1.jpg", "assets/suecos/austin-pelo-vaca-2.jpg", "assets/suecos/austin-pelo-vaca-3.jpg", "assets/suecos/austin-pelo-vaca-4.jpg"]}
+      ],
+      mochilas: [
+        {"name": "Mochi Agatha", "price": "", "images": ["assets/mochilas/mochi-agatha-1.jpg", "assets/mochilas/mochi-agatha-2.jpg", "assets/mochilas/mochi-agatha-3.jpg", "assets/mochilas/mochi-agatha-4.jpg", "assets/mochilas/mochi-agatha-5.jpg"]},
+        {"name": "Mochi Peke", "price": "", "images": ["assets/mochilas/mochi-peke-1.jpg", "assets/mochilas/mochi-peke-2.jpg", "assets/mochilas/mochi-peke-3.jpg", "assets/mochilas/mochi-peke-4.jpg"]}
+      ],
+      carteras: [
+        {"name": "Bandolera Aitana", "price": "", "images": ["assets/carteras/bandolera-aitana-1.jpg", "assets/carteras/bandolera-aitana-2.jpg", "assets/carteras/bandolera-aitana-3.jpg", "assets/carteras/bandolera-aitana-4.jpg"]},
+        {"name": "Bandolera Cairo", "price": "", "images": ["assets/carteras/bandolera-cairo-1.jpg", "assets/carteras/bandolera-cairo-2.jpg", "assets/carteras/bandolera-cairo-3.jpg", "assets/carteras/bandolera-cairo-4.jpg"]},
+        {"name": "Bandolera Carito", "price": "", "images": ["assets/carteras/bandolera-carito-1.jpg", "assets/carteras/bandolera-carito-2.jpg", "assets/carteras/bandolera-carito-3.jpg", "assets/carteras/bandolera-carito-4.jpg", "assets/carteras/bandolera-carito-5.jpg"]},
+        {"name": "Bandolera Chiara", "price": "", "images": ["assets/carteras/bandolera-chiara-1.jpg", "assets/carteras/bandolera-chiara-2.jpg", "assets/carteras/bandolera-chiara-3.jpg", "assets/carteras/bandolera-chiara-4.jpg", "assets/carteras/bandolera-chiara-5.jpg"]},
+        {"name": "Bandolera Habana", "price": "", "images": ["assets/carteras/bandolera-habana-1.jpg", "assets/carteras/bandolera-habana-2.jpg", "assets/carteras/bandolera-habana-3.jpg", "assets/carteras/bandolera-habana-4.jpg", "assets/carteras/bandolera-habana-5.jpg", "assets/carteras/bandolera-habana-6.jpg"]},
+        {"name": "Bandolera Lulu", "price": "", "images": ["assets/carteras/bandolera-lulu-1.jpg", "assets/carteras/bandolera-lulu-2.jpg", "assets/carteras/bandolera-lulu-3.jpg", "assets/carteras/bandolera-lulu-4.jpg", "assets/carteras/bandolera-lulu-5.jpg"]},
+        {"name": "Bandolera Nair", "price": "", "images": ["assets/carteras/bandolera-nair-1.jpg", "assets/carteras/bandolera-nair-2.jpg", "assets/carteras/bandolera-nair-3.jpg", "assets/carteras/bandolera-nair-4.jpg", "assets/carteras/bandolera-nair-5.jpg", "assets/carteras/bandolera-nair-6.jpg"]},
+        {"name": "Bandolera Olivia", "price": "", "images": ["assets/carteras/bandolera-olivia-1.jpg", "assets/carteras/bandolera-olivia-2.jpg", "assets/carteras/bandolera-olivia-3.jpg", "assets/carteras/bandolera-olivia-4.jpg", "assets/carteras/bandolera-olivia-5.jpg"]},
+        {"name": "Bandolera Siena", "price": "", "images": ["assets/carteras/bandolera-siena-1.jpg", "assets/carteras/bandolera-siena-2.jpg", "assets/carteras/bandolera-siena-3.jpg", "assets/carteras/bandolera-siena-4.jpg", "assets/carteras/bandolera-siena-5.jpg"]},
+        {"name": "Bandolera Texas", "price": "", "images": ["assets/carteras/bandolera-texas-1.jpg", "assets/carteras/bandolera-texas-2.jpg", "assets/carteras/bandolera-texas-3.jpg", "assets/carteras/bandolera-texas-4.jpg", "assets/carteras/bandolera-texas-5.jpg", "assets/carteras/bandolera-texas-6.jpg", "assets/carteras/bandolera-texas-7.jpg"]},
+        {"name": "Cartera Beirut", "price": "", "images": ["assets/carteras/cartera-beirut-1.jpg", "assets/carteras/cartera-beirut-2.jpg", "assets/carteras/cartera-beirut-3.jpg", "assets/carteras/cartera-beirut-4.jpg"]},
+        {"name": "Cartera Cannona", "price": "", "images": ["assets/carteras/cartera-cannona-1.jpg", "assets/carteras/cartera-cannona-2.jpg", "assets/carteras/cartera-cannona-3.jpg", "assets/carteras/cartera-cannona-4.jpg", "assets/carteras/cartera-cannona-5.jpg"]},
+        {"name": "Cartera Charlotte", "price": "", "images": ["assets/carteras/cartera-charlotte-1.jpg", "assets/carteras/cartera-charlotte-2.jpg", "assets/carteras/cartera-charlotte-3.jpg", "assets/carteras/cartera-charlotte-4.jpg", "assets/carteras/cartera-charlotte-5.jpg"]},
+        {"name": "Cartera Dallas", "price": "", "images": ["assets/carteras/cartera-dallas-1.jpg", "assets/carteras/cartera-dallas-2.jpg", "assets/carteras/cartera-dallas-3.jpg", "assets/carteras/cartera-dallas-4.jpg"]},
+        {"name": "Cartera Gala", "price": "", "images": ["assets/carteras/cartera-gala-1.jpg", "assets/carteras/cartera-gala-2.jpg", "assets/carteras/cartera-gala-3.jpg", "assets/carteras/cartera-gala-4.jpg", "assets/carteras/cartera-gala-5.jpg"]},
+        {"name": "Cartera Mara", "price": "", "images": ["assets/carteras/cartera-mara-1.jpg", "assets/carteras/cartera-mara-2.jpg", "assets/carteras/cartera-mara-3.jpg", "assets/carteras/cartera-mara-4.jpg", "assets/carteras/cartera-mara-5.jpg"]},
+        {"name": "Cartera Verona", "price": "", "images": ["assets/carteras/cartera-verona-1.jpg", "assets/carteras/cartera-verona-2.jpg", "assets/carteras/cartera-verona-3.jpg", "assets/carteras/cartera-verona-4.jpg", "assets/carteras/cartera-verona-5.jpg"]},
+        {"name": "Cartera Zurich", "price": "", "images": ["assets/carteras/cartera-zurich-1.jpg", "assets/carteras/cartera-zurich-2.jpg", "assets/carteras/cartera-zurich-3.jpg", "assets/carteras/cartera-zurich-4.jpg", "assets/carteras/cartera-zurich-5.jpg"]},
+        {"name": "Cellbag Clemen", "price": "", "images": ["assets/carteras/cellbag-clemen-1.jpg", "assets/carteras/cellbag-clemen-2.jpg", "assets/carteras/cellbag-clemen-3.jpg", "assets/carteras/cellbag-clemen-4.jpg", "assets/carteras/cellbag-clemen-5.jpg", "assets/carteras/cellbag-clemen-6.jpg", "assets/carteras/cellbag-clemen-7.jpg", "assets/carteras/cellbag-clemen-8.jpg", "assets/carteras/cellbag-clemen-9.jpg"]}
+      ],
+      billeteras: [
+        {"name": "Billetera Clásica", "price": "", "images": []},
+        {"name": "Porta Tarjetas Whisky", "price": "", "images": []}
+      ],
+      rinoneras: [
+        {"name": "Riñonera Cuero Tabaco", "price": "", "images": [], "badge": "Nuevo"},
+        {"name": "Riñonera Negra", "price": "", "images": []}
+      ],
+      materas: [
+      ],
+      cintos: [
+        {"name": "Kronos - Natural", "price": "", "images": ["assets/cintos/kronos-natural-1.jpg", "assets/cintos/kronos-natural-2.jpg", "assets/cintos/kronos-natural-3.jpg"]},
+        {"name": "Kronos - Negro", "price": "", "images": ["assets/cintos/kronos-negro-1.jpg", "assets/cintos/kronos-negro-2.jpg", "assets/cintos/kronos-negro-3.jpg"]},
+        {"name": "Kronos - Oxido", "price": "", "images": ["assets/cintos/kronos-oxido-1.jpg", "assets/cintos/kronos-oxido-2.jpg"]},
+        {"name": "Kronos - Terracota", "price": "", "images": ["assets/cintos/kronos-terracota-1.jpg", "assets/cintos/kronos-terracota-2.jpg", "assets/cintos/kronos-terracota-3.jpg"]},
+        {"name": "Kronos - Verde", "price": "", "images": ["assets/cintos/kronos-verde-1.jpg", "assets/cintos/kronos-verde-2.jpg", "assets/cintos/kronos-verde-3.jpg"]}
+      ],
+      fajas: [
+        {"name": "Faja Ancha", "price": "", "images": []},
+        {"name": "Faja Reforzada", "price": "", "images": []}
+      ]
+    };
+
+    // ======================================================================
+    // De acá para abajo es el motor que arma la página.
+    // ======================================================================
+    function waLink(message){
+      return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+    }
+
+    function renderCategory(gridId, items){
+      const grid = document.getElementById(gridId);
+      if (!grid || !items) return;
+      grid.innerHTML = "";
+      if (items.length === 0) {
+        grid.innerHTML = '<p class="empty-category">Próximamente</p>';
+        return;
+      }
+      items.forEach((p, i) => {
+        const imgList = (p.images && p.images.length) ? p.images : (p.image ? [p.image] : []);
+        const hasImage = imgList.length > 0;
+
+        const card = document.createElement('article');
+        card.className = 'product-card';
+
+        const media = document.createElement('div');
+        media.className = hasImage ? 'product-media' : ('product-media swatch-' + ((i % 6) + 1));
+
+        if (hasImage) {
+          const img = document.createElement('img');
+          img.src = imgList[0];
+          img.alt = p.name;
+          img.loading = 'lazy';
+          media.appendChild(img);
+          if (imgList.length > 1) {
+            media.style.cursor = 'zoom-in';
+            media.addEventListener('click', (e) => {
+              if (e.target.closest('.quick-view')) return;
+              openGallery(imgList, p.name);
+            });
+          }
+        }
+
+        if (p.badge && p.badge.trim() !== "") {
+          const badge = document.createElement('span');
+          badge.className = 'product-badge';
+          badge.textContent = p.badge;
+          media.appendChild(badge);
+        }
+
+        const link = document.createElement('a');
+        link.className = 'quick-view';
+        link.href = waLink('Hola, quiero consultar por ' + p.name);
+        link.target = '_blank';
+        link.rel = 'noreferrer';
+        link.setAttribute('aria-label', 'Consultar ' + p.name);
+        link.textContent = '+';
+        media.appendChild(link);
+
+        const info = document.createElement('div');
+        info.className = 'product-info';
+        const h3 = document.createElement('h3');
+        h3.textContent = p.name;
+        const price = document.createElement('div');
+        price.className = 'price';
+        price.textContent = (p.price && p.price.trim() !== "") ? p.price : "$ a definir";
+        info.appendChild(h3);
+        info.appendChild(price);
+
+        card.appendChild(media);
+        card.appendChild(info);
+        grid.appendChild(card);
+      });
+    }
+
+    Object.keys(PRODUCTS).forEach(function(key){
+      renderCategory("grid-" + key, PRODUCTS[key]);
+    });
+
+    // banners de categoría: usan la primera foto real disponible, o un degradé
+    Object.keys(PRODUCTS).forEach(function(key, i){
+      const banner = document.getElementById('banner-' + key);
+      if (!banner) return;
+      const withPhoto = (PRODUCTS[key] || []).find(function(p){ return (p.images && p.images.length) || p.image; });
+      if (withPhoto) {
+        const img = (withPhoto.images && withPhoto.images.length) ? withPhoto.images[0] : withPhoto.image;
+        banner.style.backgroundImage = "url('" + img + "')";
+      } else {
+        banner.classList.add('swatch-' + ((i % 6) + 1));
+      }
+    });
+
+    // ---------- galería ----------
+    let galleryImages = [], galleryIndex = 0, galleryProductName = "";
+    const galleryOverlay = document.getElementById('galleryOverlay');
+    const galleryImageEl = document.getElementById('galleryImage');
+    const galleryNameEl = document.getElementById('galleryName');
+    const galleryCounterEl = document.getElementById('galleryCounter');
+
+    function showGalleryImage(){
+      galleryImageEl.src = galleryImages[galleryIndex];
+      galleryImageEl.alt = galleryProductName;
+      galleryNameEl.textContent = galleryProductName;
+      galleryCounterEl.textContent = (galleryIndex + 1) + " / " + galleryImages.length;
+    }
+    function openGallery(images, name){
+      galleryImages = images; galleryProductName = name; galleryIndex = 0;
+      showGalleryImage();
+      galleryOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeGallery(){
+      galleryOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function nextGalleryImage(){ galleryIndex = (galleryIndex + 1) % galleryImages.length; showGalleryImage(); }
+    function prevGalleryImage(){ galleryIndex = (galleryIndex - 1 + galleryImages.length) % galleryImages.length; showGalleryImage(); }
+
+    document.getElementById('galleryClose').addEventListener('click', closeGallery);
+    document.getElementById('galleryNext').addEventListener('click', nextGalleryImage);
+    document.getElementById('galleryPrev').addEventListener('click', prevGalleryImage);
+    galleryOverlay.addEventListener('click', (e) => { if (e.target === galleryOverlay) closeGallery(); });
+    document.addEventListener('keydown', (e) => {
+      if (!galleryOverlay.classList.contains('open')) return;
+      if (e.key === 'Escape') closeGallery();
+      if (e.key === 'ArrowRight') nextGalleryImage();
+      if (e.key === 'ArrowLeft') prevGalleryImage();
+    });
+
+    // ---------- buscador ----------
+    const CATEGORY_LABELS = {
+      botas: "Botas", zapatillas: "Zapatillas", sandalias: "Sandalias", suecos: "Suecos",
+      mochilas: "Mochilas", carteras: "Carteras", billeteras: "Billeteras", rinoneras: "Riñoneras",
+      materas: "Materas", cintos: "Cintos", fajas: "Fajas"
+    };
+    const searchIndex = [];
+    Object.keys(PRODUCTS).forEach(function(key){
+      (PRODUCTS[key] || []).forEach(function(p){
+        const imgs = (p.images && p.images.length) ? p.images : (p.image ? [p.image] : []);
+        searchIndex.push({ name: p.name, category: key, images: imgs });
+      });
+    });
+    function normalizeText(s){
+      return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    }
+    const searchOverlay = document.getElementById('searchOverlay');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+
+    function openSearch(){
+      searchOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      searchInput.value = '';
+      renderSearchResults('');
+      setTimeout(() => searchInput.focus(), 50);
+    }
+    function closeSearch(){
+      searchOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function renderSearchResults(query){
+      const q = normalizeText(query);
+      if (!q) { searchResults.innerHTML = '<div class="search-hint">Escribí el nombre de un modelo o categoría</div>'; return; }
+      const matches = searchIndex.filter(function(item){
+        return normalizeText(item.name).includes(q) || normalizeText(CATEGORY_LABELS[item.category] || '').includes(q);
+      }).slice(0, 30);
+      if (matches.length === 0) { searchResults.innerHTML = '<div class="search-hint">No encontramos modelos con ese nombre</div>'; return; }
+      searchResults.innerHTML = '';
+      matches.forEach(function(item){
+        const row = document.createElement('div');
+        row.className = 'search-result';
+        const thumb = document.createElement('div');
+        thumb.className = 'search-result-thumb';
+        if (item.images.length) {
+          const img = document.createElement('img');
+          img.src = item.images[0]; img.alt = item.name; img.loading = 'lazy';
+          thumb.appendChild(img);
+        }
+        const info = document.createElement('div');
+        info.className = 'search-result-info';
+        const h4 = document.createElement('h4'); h4.textContent = item.name;
+        const span = document.createElement('span'); span.textContent = CATEGORY_LABELS[item.category] || item.category;
+        info.appendChild(h4); info.appendChild(span);
+        row.appendChild(thumb); row.appendChild(info);
+        row.addEventListener('click', function(){
+          closeSearch();
+          if (item.images.length) {
+            openGallery(item.images, item.name);
+          } else {
+            const section = document.getElementById(item.category);
+            if (section) section.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+        searchResults.appendChild(row);
+      });
+    }
+    document.getElementById('searchToggle').addEventListener('click', openSearch);
+    document.getElementById('searchClose').addEventListener('click', closeSearch);
+    searchInput.addEventListener('input', function(){ renderSearchResults(searchInput.value); });
+    searchOverlay.addEventListener('click', function(e){ if (e.target === searchOverlay) closeSearch(); });
+    document.addEventListener('keydown', function(e){
+      if (searchOverlay.classList.contains('open') && e.key === 'Escape') closeSearch();
+    });
+
+    // ---------- WhatsApp y menú ----------
+    document.querySelectorAll('[data-wa-msg]').forEach(function(el){
+      el.setAttribute('href', waLink(el.getAttribute('data-wa-msg')));
+    });
+    document.querySelectorAll('.nav-item').forEach(item => {
+      const drop = item.querySelector('.nav-drop');
+      if (!drop) return;
+      const link = item.querySelector(':scope > a');
+      link.addEventListener('click', (e) => {
+        if (window.innerWidth <= 980) { e.preventDefault(); item.classList.toggle('open'); }
+      });
+    });
+  </script>
+</body>
+</html>
